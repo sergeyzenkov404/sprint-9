@@ -6,18 +6,7 @@ import (
 	"github.com/stretchr/testify/assert"
 )
 
-// Пишите тесты в этом файле
 func TestGenerateRandomElements(t *testing.T) {
-	/*	sl := sgenerateRandomElements(-3232)
-		assert.Equal(t, sl, nil)
-		sl = generateRandomElements(0)
-		assert.Equal(t, sl, nil)
-		sl=generateRandomElements(1)
-		assert.Equal(t, sl, 1)
-		sl = generateRandomElements(22)
-		assert.Equal(t, sl, 22)
-		sl = generateRandomElements(231324)
-		assert.Equal(t, sl, 231324)	*/
 	sizeC := []struct {
 		size int
 		res  int
@@ -32,7 +21,8 @@ func TestGenerateRandomElements(t *testing.T) {
 		{444444444, 444444444},
 	}
 	for _, s := range sizeC {
-		assert.Equal(t, s.res, len(generateRandomElements(s.size)))
+		//	assert.Equal(t, s.res, len(generateRandomElements(s.size)))
+		assert.Len(t, generateRandomElements(s.size), s.res)
 	}
 
 }
